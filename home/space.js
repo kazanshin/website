@@ -23,7 +23,10 @@
   let paused=reduce.matches, inMail=false, started=false;
   let mouseX=-1000, mouseY=-1000, parallaxX=0, parallaxY=0;
   let field=0, gravityMode, nextGravityCheck=0;
-  let tapTimes=[], code='', frame=0, impactUntil=0, resetUntil=0;
+  let tapTimes=[], frame=0, impactUntil=0, resetUntil=0;
+  let chart,reading=false,scenePointer=null,returnToPause=false;
+  let activity=0,roamAt=24,roamed=false;
+  const effects=window.createDiscoveries({finish:finishScene});
 
   function notice(message, duration=2600) {
     clearTimeout(noticeTimer);
@@ -143,6 +146,7 @@
   }
 
   function layout() {
+    if(effects.drawing)stopScene();
     w=stage.clientWidth; h=stage.clientHeight;
     if(w<2 || h<2) return;
     short=Math.min(w,h);
@@ -154,7 +158,7 @@
     contactY=centerY+(portrait?1.31:.71)*homeSize+Math.min(short*.032,25);
     contact.style.top=contactY+'px';
     const dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4200000/(w*h)));
-    for(const c of [dust,el('glass')]){
+    for(const c of [dust,el('glass'),el('overlay')]){
       c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
     }
     ctx.setTransform(dust.width/w,0,0,dust.height/h,0,0);
@@ -213,7 +217,7 @@
     let x=b.homeX+Math.sin(t)*arc-parallaxX*(1+depth*6);
     let y=b.homeY+Math.cos(t*1.23)*arc-parallaxY*(1+depth*6);
     // Clear the skyline while the constellation is drawn.
-    const skyline=clock-seoul<7.7 && y>h*.65;
+    const skyline=(clock-seoul<7.7 || effects.skyline) && y>h*.65;
     if(skyline) {
       if (b.radius>short*.04) {
         x=x<w/2?b.radius+12:w-b.radius-12;
@@ -258,7 +262,10 @@
   }
 
   function tick() {
+    if(effects.step(dt))return;
     clock+=dt;
+    if(!roamed && !effects.key && !inMail && !press && !reduce.matches &&
+       activity>=3 && clock>=roamAt && letters.every(b=>!b.home||b.fixed))play('dot');
     if(clock>nextGravityCheck) changeGravity();
     if(press && !drag && !well && clock-press.start>.40) {
       well={x:press.x,y:press.y,start:clock};
@@ -312,7 +319,7 @@
         burst(b.x,b.y,Math.min(12,b.hit/70),65+b.hit*.08,b.tint===1?258:190);
       }
     }
-    if(clock>nextMeteor) {
+    if(clock>nextMeteor && !effects.key) {
       meteorShower(Math.random()<.16 ? 5 : 1);
       nextMeteor=clock+16+Math.random()*32;
     }
@@ -415,20 +422,22 @@
   function paint() {
     sky.style.transform='translate('+parallaxX+'px,'+parallaxY+'px)';
     drawDust();
+    effects.place(ctx);
     renderer(orbs,w,h,clock,parallaxX,parallaxY);
     for(const b of letters) {
       if(!b.dest)continue;
-      const hover=b.fixed && !inMail && !paused && !press &&
+      const hover=b.fixed && !inMail && !paused && !press && !effects.locked &&
         Math.abs(b.x-mouseX)<b.halfW+4 && Math.abs(b.y-mouseY)<b.halfH+9;
       const lift=hover ? -Math.min(7,homeSize*.06) : 0;
       b.node.style.transform='translate3d('+b.x+'px,'+(b.y+lift)+'px,0) translate(-50%,-50%) rotate('+
-        (b.angle+(hover?.038:0))+'rad)';
+        (b.angle+effects.rotation(b)+(hover?.038:0))+'rad)';
     }
+    effects.paint();
   }
 
   function animate(time) {
     frame=0;
-    if(document.hidden || paused)return;
+    if(document.hidden || paused || reading)return;
     const elapsed=last ? Math.min((time-last)*.001,.075) : dt;
     last=time;
     accumulator+=elapsed;
@@ -437,7 +446,7 @@
     schedule();
   }
   function schedule(){
-    if(!paused&&!document.hidden&&!frame)frame=requestAnimationFrame(animate);
+    if(!paused&&!reading&&!document.hidden&&!frame)frame=requestAnimationFrame(animate);
   }
 
   function hitAt(x,y) {
@@ -462,8 +471,15 @@
     if(press||!e.isPrimary||e.button!==0)return;
     if(inMail){showEmail(false);contact.blur();return;}
     if(paused){notice('Motion paused. Press play to explore.');return;}
-    stage.setPointerCapture(e.pointerId);
     const x=e.clientX,y=e.clientY;
+    if(effects.down(x,y)){
+      if(effects.key==='dot'){stage.setPointerCapture(e.pointerId);scenePointer=e.pointerId;}
+      return;
+    }
+    if(effects.locked && effects.key!=='dot')return;
+    if(effects.key==='dot')stopScene();
+    activity++;roamAt=Math.max(roamAt,clock+4.3);
+    stage.setPointerCapture(e.pointerId);
     press={id:e.pointerId,x,y,start:clock,ox:x,oy:y};
     const b=hitAt(x,y);
     if(!b)return;
@@ -475,6 +491,7 @@
   }
   function move(e){
     const x=e.clientX,y=e.clientY;
+    if(scenePointer===e.pointerId){effects.move(x,y);return;}
     if(e.pointerType!=='touch'){mouseX=x;mouseY=y;}
     if(!press) {
       stage.style.cursor=paused?'default':hitAt(x,y)?'grab':'crosshair';
@@ -498,6 +515,7 @@
   }
 
   function release(e,cancel=false) {
+    if(scenePointer===e.pointerId){effects.up();scenePointer=null;return;}
     if(!press || e.pointerId!==press.id)return;
     const {x,y,ox,oy}=press;
     const moved=Math.hypot(x-ox,y-oy)>6;
@@ -519,7 +537,7 @@
       if(!well&&!moved){
         tapTimes=tapTimes.filter(t=>clock-t<1);
         tapTimes.push(clock);
-        if(tapTimes.length===3){revealCity();tapTimes=[];}
+        if(tapTimes.length===3){tapTimes=[];press=null;play('seoul');}
       }
     }
     stage.style.cursor='crosshair';
@@ -529,14 +547,72 @@
 
   function cancelPress() {
     if(press)release({pointerId:press.id},true);
+    if(scenePointer!==null){effects.up();scenePointer=null;}
   }
-  function revealCity(){
-    if(paused)return;
-    seoul=clock+.55;meteorShower(3);
+
+  function finishScene(key) {
+    for(const o of orbs)o.crimson=false;
+    scenePointer=null;
+    if(key==='gravity'){
+      setText(false);
+      resetUntil=clock+1.7;
+      for(const o of orbs){o.vx=o.vy=o.spin=o.release=0;}
+    }
+    if(key==='~')resetUntil=clock+1.5;
+    if(key==='why')hint.classList.add('quiet');
+    if(returnToPause){
+      returnToPause=false;
+      setText(true);
+      for(const o of orbs)place(o,o.homeX,o.homeY,true);
+      togglePause(true);
+    }
+    roamAt=Math.max(roamAt,clock+8);
+  }
+
+  function stopScene(){
+    const key=effects.key;
+    effects.stop();
+    seoul=-20;
+    if(key)finishScene(key);
+  }
+
+  function play(key){
+    cancelPress();
+    if(inMail){contact.blur();showEmail(false);}
+    stopScene();
+    if(paused){returnToPause=true;togglePause(false);}
+    hint.classList.add('quiet');
+    chart.remember(key);
+    tapTimes=[];waves=[];meteors=[];trails=[];impactUntil=0;
+    if(key==='dot')roamed=true;
+    if(key!=='meteor' && key!=='42' && key!=='beer'){
+      setText(true);
+      for(const o of orbs)o.release=0;
+    }
+    if(key==='seoul'||key==='서울'){
+      seoul=clock+(key==='seoul'?.55:2.9);
+      meteorShower(3);
+    }
+    if(key==='meteor')meteorShower(12);
+    if(key==='harvard')for(const o of orbs)o.crimson=true;
+    if(key==='why')notice(matchMedia('(pointer: coarse)').matches?'Tap a question.':'Click a question or press Space.',4200);
+    effects.start(key,{w,h,scale,portrait,short,centerY,contactY,homeSize,letters,orbs});
+  }
+
+  function shortcut(k){
+    if(k==='escape'||k==='r'){contact.blur();reset();}
+    if(k==='p'){togglePause(!paused);notice(paused?'Motion paused':greeting);}
+    if(k==='g')cycle();
+    if(k===' '&&!paused&&!effects.interact()){
+      if(effects.locked)stopScene();
+      shock(w*.5,h*.5);
+      activity++;roamAt=Math.max(roamAt,clock+4.3);
+    }
   }
 
   function showEmail(on) {
-    if(!started || inMail===on || press)return;
+    if(!started || inMail===on || press || reading)return;
+    if(on)stopScene();
     inMail=on;
     document.body.classList.toggle('email',on);
     waves=[];impactUntil=0;
@@ -559,6 +635,9 @@
 
   function reset() {
     cancelPress();
+    chart?.clear();
+    stopScene();
+    activity=0;roamAt=clock+24;
     showEmail(false);
     field=0;changeGravity();
     waves=[];meteors=[];trails=[];tapTimes=[];seoul=-20;
@@ -581,12 +660,10 @@
     last=0;
     if(paused) {
       cancelPress();
-      setText(true);
-      waves=[];trails=[];well=null;meteors=[];seoul=-20;
-      paint();
     } else schedule();
   }
   function cycle() {
+    if(effects.locked)stopScene();
     if(paused)togglePause(false);
     field=(field+1)%4;
     changeGravity(true);
@@ -605,7 +682,7 @@
     let touch=false, armed=false;
     contact.addEventListener('pointerenter',e=>{
       touch=e.pointerType!=='mouse';
-      if(!touch)showEmail(true);
+      if(!touch && effects.key!=='gravity' && scenePointer===null)showEmail(true);
     });
     contact.addEventListener('pointerdown',e=>{
       touch=e.pointerType!=='mouse';armed=inMail;
@@ -621,20 +698,11 @@
     gravity.addEventListener('click',cycle);
     pause.addEventListener('click',()=>{togglePause(!paused);notice(paused?'Motion paused':greeting);});
     el('reset').addEventListener('click',reset);
-    document.addEventListener('keydown',e=>{
-      if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
-      const k=e.key.toLowerCase();
-      if(k==='escape'){contact.blur();reset();}
-      if(k==='r')reset();
-      if(k==='p'){togglePause(!paused);notice(paused?'Motion paused':greeting);}
-      if(k==='g')cycle();
-      if(k===' '&&!e.target.closest('button,a')) {
-        e.preventDefault();shock(w*.5,h*.5);
-      }
-      if(k.length===1)code=(code+k).slice(-6);
-      if(code.endsWith('seoul'))revealCity();
-      if(code.endsWith('meteor')&&!paused)meteorShower(12);
-    });
+    chart=window.createChart({run:play,shortcut,hold(on){
+      if(on){cancelPress();showEmail(false);}
+      reading=on;last=0;
+      if(!on)schedule();
+    }});
     window.addEventListener('resize',layout);
     window.addEventListener('blur',cancelPress);
     document.addEventListener('visibilitychange',()=>{
@@ -648,6 +716,7 @@
     await Promise.allSettled([document.fonts.load('410 96px Newsreader'),
       document.fonts.load('440 48px "DM Sans"'),sky.decode()]);
     renderer=window.createOrbRenderer(el('glass'),sky);
+    el('overlay').hidden=true;
     started=true;
     layout();
     document.body.classList.add('ready');

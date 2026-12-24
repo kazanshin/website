@@ -18,9 +18,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./home/orbit.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./home/home.css">
+  <link rel="stylesheet" href="./home/chart.css">
   <script defer src="./home/physics.js"></script>
   <script defer src="./home/glass.js"></script>
   <script defer src="./home/events.js"></script>
+  <script defer src="./home/chart.js"></script>
+  <script defer src="./home/places.js"></script>
+  <script defer src="./home/playful.js"></script>
+  <script defer src="./home/vignettes.js"></script>
+  <script defer src="./home/discoveries.js"></script>
   <script defer src="./home/space.js"></script>
 </head>
 <body>
@@ -31,6 +37,7 @@
       <canvas id="dust"></canvas>
       <canvas id="glass"></canvas>
       <div id="type"></div>
+      <canvas id="overlay"></canvas>
     </div>
     <a id="contact" aria-label="Email Jayson Phillips at me@jaysonphillips.com" href="mailto:me@jaysonphillips.com">
       <span class="at" aria-hidden="true">@</span>
@@ -46,6 +53,15 @@
         <path d="M35 3v6m-3-3h6"/>
       </svg>
     </button>
+    <button id="legend" aria-label="Legend and Easter eggs" aria-haspopup="dialog" aria-controls="chart" title="Legend and Easter eggs (?)" hidden>
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M6 22 12 8 21 17 30 9 M21 17 25 29 6 22"/>
+        <circle cx="6" cy="22" r="2.45"/><circle cx="12" cy="8" r="2"/>
+        <circle cx="30" cy="9" r="1.85"/><circle cx="25" cy="29" r="1.7"/>
+        <path class="satellite" d="M21 10Q22 16 28 17Q22 18 21 24Q20 18 14 17Q20 16 21 10"/>
+      </svg>
+      <span>Legend</span>
+    </button>
     <button id="reset" aria-label="Bring everything back" title="Bring everything back (R)" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10a9 9 0 1 1 2 8.2M3.2 4.4V10H9"/></svg>
     </button>
@@ -54,6 +70,46 @@
       <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
     </button>
     <div id="hint" role="status" aria-atomic="true"></div>
+    <dialog id="chart" aria-labelledby="chart-title">
+      <header>
+        <svg class="astrolabe" viewBox="0 0 310 152" aria-hidden="true">
+          <g transform="translate(203 86) rotate(-26)">
+            <circle r="71"/><circle r="76"/><circle r="106"/><circle r="46"/>
+            <ellipse rx="178" ry="27"/><path d="M-180 0H150M0-118V119M-100-100 100 100M-105 105 105-105"/>
+            <circle class="ticks" r="68"/><circle class="ticks" r="107"/>
+            <path class="astral" d="M-141-6 -83-24 -53 5 0 0 33-42 55-35 93-56"/>
+            <g class="pips"><circle cx="-141" cy="-6" r="2.5"/><circle cx="-83" cy="-24" r="3"/>
+              <circle cx="-53" cy="5" r="2"/><circle cx="33" cy="-42" r="2"/><circle cx="55" cy="-35" r="3"/><circle cx="93" cy="-56" r="2"/>
+              <path d="M0-20Q1-1 18 0Q1 1 0 20Q-1 1-18 0Q-1-1 0-20"/>
+            </g>
+          </g>
+        </svg>
+        <h2 id="chart-title">Star chart</h2>
+        <button type="button" id="dismiss" aria-label="Close legend" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+        <div class="tabs">
+          <button id="eggs" aria-pressed="true" aria-controls="discover">Easter eggs</button>
+          <button id="manual" aria-pressed="false" aria-controls="instructions">Controls</button>
+          <span id="count"></span>
+        </div>
+      </header>
+      <section id="discover" aria-labelledby="eggs">
+        <p id="directions">Pick one to play it, or type its code on the homepage.</p>
+        <div id="entries"></div>
+      </section>
+      <section id="instructions" aria-labelledby="manual" hidden>
+        <dl>
+          <div><dt>Throw something</dt><dd>Grab a letter or a bubble and give it a good flick.</dd></div>
+          <div><dt>Shockwave <kbd>Space</kbd></dt><dd>Tap the sky to send everything flying.</dd></div>
+          <div><dt>Black hole</dt><dd>Hold down on empty space. Drag it around, then let go.</dd></div>
+          <div><dt>Seoul</dt><dd>Tap the sky three times in a second to find Namsan.</dd></div>
+          <div><dt>Gravity <kbd>G</kbd></dt><dd>The planet switches between low gravity, weightlessness and orbit. Auto follows your local time.</dd></div>
+          <div><dt>Pause <kbd>P</kbd></dt><dd>Freeze the scene. Press play to pick up where you left off.</dd></div>
+          <div><dt>Reset <kbd>R</kbd></dt><dd>Bring everything back. Escape works too.</dd></div>
+          <div><dt>Legend <kbd>?</kbd></dt><dd>Open this chart. Lit stars mark the ones you’ve tried.</dd></div>
+          <div><dt>Email <kbd>@</kbd></dt><dd>Hover over the @ or tap it to see my address. Click or tap again to email me.</dd></div>
+        </dl>
+      </section>
+    </dialog>
   </main>
     <img src="https://trace.jaysonphillips.com/api/pixel?src=index&slot=px1&sig=ss1&v=1" width="1" height="1" style="position:absolute;left:-9999px;top:-9999px;" alt="" />
 <a href="https://trace.jaysonphillips.com/api/log?src=index&slot=lnk1&sig=ss1&v=1" style="display:none;" aria-hidden="true"> </a>

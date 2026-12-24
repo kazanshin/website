@@ -7,7 +7,8 @@
     [[.46,.24,.98], [.97,.46,.86], [.24,.54,1.0]],
     [[.035,.62,.76], [.38,1.,.83], [.17,.36,1.]],
     [[.93,.42,.28], [1.,.82,.42], [.82,.19,.6]],
-    [[.23,.37,.85], [.75,.72,1.], [.12,.74,1.]]
+    [[.23,.37,.85], [.75,.72,1.], [.12,.74,1.]],
+    [[.86,.042,.109], [1.,.48,.38], [.95,.085,.26]]
   ];
 
   const vertex = `#version 300 es
@@ -128,7 +129,7 @@
       gl.uniform2f(u.offset,-dx,-dy);
       gl.uniform2f(u.crop,1/(cover*aspect),1/cover);
       for(const o of orbs) {
-        const colors = variants[o.tint];
+        const colors = variants[o.crimson?5:o.tint];
         gl.uniform3f(u.ball,o.x,o.y,o.radius);
         gl.uniform3fv(u.base,colors[0]);
         gl.uniform3fv(u.ice,colors[1]);
@@ -171,7 +172,7 @@
       c.clearRect(0,0,w,h);
       for (const b of orbs) {
         const r=b.radius*240/154;
-        c.drawImage(sprites[b.tint],b.x-r,b.y-r,r*2,r*2);
+        c.drawImage(sprites[b.crimson?5:b.tint],b.x-r,b.y-r,r*2,r*2);
       }
     };
   }

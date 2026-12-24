@@ -34,16 +34,22 @@
     ctx.fill();
   }
 
-  window.drawMeteor = (ctx, w, h, age, seed) => {
-    if (age <= 0 || age >= 1.6) return;
-    const t = age / 1.6;
+  window.meteorTrack = (w, h, age, seed) => {
+    const t = unit(age / 1.6);
     const flip = seed < .5 ? 1 : -1;
     const x = (.1 + fract(seed * 7.3) * .22) * w;
     const y = (.025 + fract(seed * 31) * .08) * h;
     const dx = (.48 + fract(seed * 19.2) * .19) * w;
     const dy = (.14 + fract(seed * 53.3) * .11) * h;
     const distance = Math.hypot(dx, dy);
-    const path = t * (1.12 - .12 * t) * distance;
+    const p = t * (1.12 - .12 * t);
+    return {x,y,dx,dy,flip,distance,t,path:p*distance,
+      headX:flip < 0 ? w-x-dx*p : x+dx*p,headY:y+dy*p};
+  };
+
+  window.drawMeteor = (ctx, w, h, age, seed) => {
+    if (age <= 0 || age >= 1.6) return;
+    const {x,y,dx,dy,flip,distance,t,path}=window.meteorTrack(w,h,age,seed);
     const tail = Math.min(.48 * distance, 420);
     const k = Math.max(.7, Math.min(1.4, w / 1250));
     const alpha = ctx.globalAlpha * ease(t / .14) * ease((1 - t) / .29);

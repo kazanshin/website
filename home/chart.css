@@ -1,0 +1,101 @@
+#overlay { z-index: 5 }
+#legend { top: var(--top); left: calc(var(--left) + clamp(51px,5vw,71px)); gap: 7px; opacity: .96; font-size: clamp(14px,1.08vw,18px) }
+#legend svg { width: 32px; height: 32px; stroke-width: 1.3 }
+#legend circle { fill: #161a34 }
+#legend .satellite { filter: drop-shadow(0 0 3px #4fffd9) }
+#legend:hover .satellite { transform-origin: 21px 17px; transform: scale(1.38) }
+#chart {
+  --line: #b5d6ff2c; --pad: clamp(18px,3.8vw,36px);
+  width: min(calc(100vw - 30px),720px);
+  max-width: none;
+  max-height: min(calc(100% - 44px),850px);
+  max-height: min(calc(100dvh - max(44px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 26px)),850px);
+  margin: auto; padding: 0; border: 1px solid #a4cfff57;
+  border-radius: 23px; color: var(--ink); overflow: hidden;
+  background: radial-gradient(ellipse at 78% -12%,#2342638c,transparent 54%),
+              linear-gradient(151deg,#0d1930f7,#080e20fb 58%,#0e162d);
+  box-shadow: inset 0 0 35px #8cbdff09,0 25px 90px #0008;
+}
+#chart[open] { display: flex; flex-direction: column }
+#chart::backdrop { background: #010715a6; backdrop-filter: blur(9px) }
+#chart button { position: relative; border-radius: 7px; opacity: 1; color: inherit }
+#chart button:focus-visible { outline-offset: -2px }
+#chart header { position: relative; padding: 0 var(--pad); border-bottom: 1px solid var(--line); overflow: hidden; flex: none }
+#chart h2 { margin: 30px 0 6px; font: 400 clamp(37px,5vw,50px)/1.04 Newsreader, Georgia,serif; letter-spacing: -.035em }
+#chart #dismiss { position: absolute; right: 12px; top: 12px; border-radius: 50%; color: #d6e4fc }
+#chart #dismiss:hover { background:#829cd633; color: #fff }
+.astrolabe { position: absolute; width: min(52%,310px); height:auto; top:-25px; right:10%; pointer-events:none; stroke:#9cbfff40; stroke-width: .7 }
+.astrolabe .ticks { stroke-dasharray: 1 6; stroke-width:4 }
+.astrolabe .astral { stroke-width:1.1; stroke:#b8f9ff8a }
+.astrolabe .pips { stroke:none; fill:#aaffed; filter:drop-shadow(0 0 4px #57d7fa) }
+.tabs { display: flex; gap: 21px; align-items: center; font-size: 15px }
+#chart .tabs button { border-radius: 0; color: #bac7e1; padding: 2px 1px 0; min-height: 48px }
+#chart .tabs button[aria-pressed="true"] { color:var(--mint); box-shadow: inset 0 -2px var(--mint) }
+#chart .tabs button:hover { color:white }
+#count { margin-left: auto; color: #c0d0eb; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap }
+#chart section {
+  overflow: auto; overscroll-behavior: contain; scrollbar-color: #6b87b6 transparent;
+  scrollbar-width: thin; padding: 0 var(--pad) 23px;
+}
+#directions { margin: 20px 0 11px; font-size: 14px; font-weight: 400; color: #c6d4ea; line-height: 1.5 }
+#entries { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px }
+#chart .entry {
+  display: flex; justify-content: flex-start; align-items: center; gap: 11px;
+  font-weight: 480; min-width:0; min-height: 53px; padding: 3px 0;
+  width:100%; font-size: 15px; border-top: 1px solid #b5d6ff1c; border-radius:0;
+  text-align:left;
+}
+#chart .entry:hover, #chart .entry:focus-visible { color: var(--mint); background:linear-gradient(95deg,transparent,#85cbf416,transparent) }
+.entry svg { color: #aac2ef; flex: none; stroke-width: 1.45; width: 24px; height:24px }
+.entry.seen svg { color: var(--mint); filter: drop-shadow(0 0 4px #82ffdd63) }
+.entry.seen::after { content: ''; position: absolute; left: -10px; width:4px; height:4px; border-radius:50%; background: var(--mint); box-shadow:0 0 6px #a5faee }
+#chart kbd {
+  padding: .27em .53em; font: 500 12.5px/1.23 "DM Sans",sans-serif;
+  letter-spacing:.035em; background:#98b4f214; border:1px solid #c9deff30; color: #e5efff; border-radius: 6px;
+}
+#chart .entry kbd { margin-left:auto }
+#chart .entry:hover kbd { border-color:#88ffdc82; color:var(--mint) }
+#instructions dl { margin: 11px 0 0 }
+#instructions dl div { display:grid; grid-template-columns: 31% 1fr; padding: 12px 0; gap: 12px; align-items: baseline; font-size:15px }
+#instructions dl div+div { border-top:1px solid #b5d6ff1c }
+#instructions kbd { margin-left: 5px }
+#instructions dd { margin:0; line-height:1.48; font-weight:425; color: #c6d4ea }
+#hint { z-index: 1 }
+body[data-scene="gettingby"]:not(.paused) #hint,
+body[data-scene="gravity"]:not(.paused) #hint { visibility:hidden }
+body[data-scene="gravity"] :is(#legend,#reset,#pause,#gravity,#portfolio,#contact) {
+  background: #080d21df; box-shadow:0 0 0 1px #a4d6ff4f; border-radius: 12px;
+}
+body[data-scene="gravity"] #reset { z-index: 6; color:var(--mint) }
+body[data-scene="why"] #type { opacity:.15 }
+body[data-scene="why"] #glass { opacity:.36 }
+body:is([data-scene="why"],[data-scene="seed"],[data-scene="gettingby"],[data-scene="homework"]) #contact { visibility: hidden }
+body[data-scene="gettingby"] #gravity,body[data-scene="gettingby"] #portfolio { visibility:hidden }
+@media(max-width: 670px) {
+  #entries { grid-template-columns: 1fr }
+  #chart .entry { min-height: 49px; gap: 13px }
+  #chart h2 { margin: 23px 0 3px }
+  .tabs { gap:14px; font-size:14px }
+  #count { font-size:12px }
+  #directions { margin:14px 0; font-size:13px }
+  #chart { border-radius:17px }
+  #chart #dismiss { top:7px; right:6px }
+  .astrolabe { top: -2%; right: 8%; width:45% }
+  #instructions dl div { grid-template-columns: 1fr; gap: 6px; font-size:14px }
+  #legend { left:calc(var(--left) + 49px); gap:4px }
+  #legend svg { width:28px; height:28px }
+}
+@media (max-width: 372px) {
+  #legend span { display: none }
+  .tabs { gap: 10px; font-size: 13px }
+  #count { font-size: 11px }
+  #chart .entry {font-size:14px;gap:7px}
+}
+@media (max-height: 500px) {
+  #chart { max-height: calc(100% - 20px) }
+  #chart h2 { font-size: 28px; margin: 14px 0 0 }
+  #chart .tabs button { min-height: 40px }
+  #chart #dismiss { top:4px; right:5px }
+  #directions { margin: 10px 0 }
+  .astrolabe { display: none }
+}
