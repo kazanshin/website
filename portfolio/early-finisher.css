@@ -1,0 +1,14 @@
+/* The dot gets just enough room to swing past the globe's western edge. */
+#research-interests summary { position: relative }
+.early-trip {
+  position: absolute;
+  top: 0;
+  left: -14px;
+  width: calc(100% + 14px);
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .early-trip { display: none }
+}

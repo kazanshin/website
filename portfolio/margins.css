@@ -1,0 +1,110 @@
+/* Ink only appears after a discovery. The page doesn't move as it draws. */
+.aside-ink, .reflection > span {
+  font: 600 1.55rem/1 var(--hand);
+  letter-spacing: -.015em;
+  color: var(--blue);
+  white-space: nowrap;
+  pointer-events: none;
+}
+:is(.aside-ink, .reflection) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+:is(.aside-ink, .reflection) path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@keyframes draw-pen { from { stroke-dashoffset: 1 } }
+@keyframes handwriting {
+  0% { clip-path: inset(-25% 101% -32% -6%) }
+  22% { clip-path: inset(-25% 79% -32% -6%) }
+  27% { clip-path: inset(-25% 77% -32% -6%) }
+  65% { clip-path: inset(-25% 28% -32% -6%) }
+  73% { clip-path: inset(-25% 25% -32% -6%) }
+  100% { clip-path: inset(-25% -6% -32% -6%) }
+}
+.intro { position: relative }
+#assignment[role=button] { cursor: pointer; touch-action: manipulation }
+#assignment:focus-visible { outline-offset: 2px; border-radius: 2px }
+.aside-ink {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  font-size: clamp(1.22rem, 1.9vw, 1.65rem);
+  transform: rotate(-2.5deg);
+  z-index: 1;
+}
+.aside-ink .pointer { width: 1.48em; stroke-width: 2.3; margin-right: -.18em }
+.aside-ink .pointer path { animation: draw-pen .32s ease-out backwards }
+.aside-ink.below { font-size: clamp(1.18rem, 2.12vw, 1.41rem); transform: rotate(-.9deg) }
+.aside-ink.below .pointer { display: none }
+.apology {
+  position: relative;
+  text-decoration: none;
+  animation: handwriting .76s .3s linear backwards;
+}
+.revision { position: absolute; left: -6%; width: 113%; height: 65%; top: 23%; stroke-width: 3.1; color: #b63d2f }
+[data-theme=night] .revision { color: #ff9a7f }
+.revision path { animation: draw-pen .35s 1.82s ease-out backwards }
+.reconsidered { animation: handwriting 1.05s 2.45s linear backwards }
+.aside-ink.fading { opacity: 0; transition: opacity .5s }
+
+/* The final ruled line is for the observer. */
+.annotated {
+  --line: #ced9ec;
+  background: repeating-linear-gradient(transparent 0 calc(1.45em - 1px), var(--line) calc(1.45em - 1px) 1.45em);
+  container-type: inline-size;
+}
+[data-theme=night] .annotated { --line: #3c517b }
+.annotated > div { min-height: 0; background: none }
+.reflection {
+  display: flex;
+  visibility: hidden;
+  align-items: center;
+  justify-content: center;
+  height: 1.28em;
+}
+.reflection.written { visibility: visible }
+.reflection > span {
+  display: block;
+  position: relative;
+  font-size: min(7.2cqi,1.72rem);
+  transform: translateY(.1em) rotate(-1.2deg);
+}
+.reflection.written > span { animation: handwriting 2.25s .45s linear backwards }
+.reflection svg {
+  position: absolute; width: 102%; height: .52em;
+  left: -1%; bottom: -.5em; stroke-width: 2.25;
+}
+.reflection.written path { animation: draw-pen .72s 2.92s ease-in-out backwards }
+
+/* Trace the rays and filament at their original coordinates in the sprite. */
+.thinking { position: relative }
+.bright-idea { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#critical-thinking[open] .bright-idea { display: block; stroke-linecap: round; animation: spark .68s ease-in-out }
+.sparks { stroke-width: 6; stroke: var(--gold) }
+.shine { opacity: .8 }
+.second-thought { display: none }
+.rethink .second-thought { display: block; animation: warm .3s .52s both }
+.rethink .hatching { stroke: #f4ad0f; stroke-width: 5 }
+.rethink .filament { stroke-width: 10; stroke: #122e86; stroke-dasharray: 1; animation: draw-pen .6s .79s ease-in-out backwards }
+.rethink .full-stop { stroke: #122e86; stroke-width: 13; animation: warm .12s 1.44s backwards }
+@keyframes warm { from { opacity: 0 } to { opacity: 1 } }
+@keyframes spark {
+  0% { opacity: 0 }
+  20% { opacity: .95 }
+  36% { opacity: .12 }
+  63% { opacity: 1 }
+  74% { opacity: .44 }
+  100% { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aside-ink *, .reflection *, .thinking * { animation: none !important }
+}
+@media (forced-colors: active) {
+  .bright-idea { forced-color-adjust: none }
+}

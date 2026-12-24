@@ -20,7 +20,13 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <script src="daylight.js"></script>
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="desk-sketch.css">
+  <link rel="stylesheet" href="early-finisher.css">
+  <link rel="stylesheet" href="margins.css">
   <script src="portfolio.js" defer></script>
+  <script src="desk-sketch.js" defer></script>
+  <script src="early-finisher.js" defer></script>
+  <script src="margins.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +79,12 @@
           Seoul, South Korea <time id="clock" hidden></time>
         </p>
         <h1 id="title">Hey, I’m<br><em>Jayson Phillips.<svg viewBox="0 0 430 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q167-4 350 6q45 2 75 10Q221 4 87 20l4-3-77 5Z"/><path d="M31 19Q198-3 429 17Q286 9 182 13L3 24Z"/></svg></em></h1>
-        <p class="bio">I’m the principal of an English academy in Seoul with about 500 students and 30 staff. I’m also doing my Ed.M. at Harvard, which is how my head teachers ended up with homework.</p>
+        <p class="bio">I’m the principal of an English academy in Seoul with about 500 students and 30 staff. I’m also doing my Ed.M. at Harvard, which is how my head teachers ended up with <span id="assignment">homework.</span></p>
+        <div class="aside-ink" hidden role="status">
+          <svg class="pointer" viewBox="0 0 42 24" aria-hidden="true"><path d="M40 4Q26 23 3 10M12 6 2 10l6 9" pathLength="1"/></svg>
+          <s class="apology">Sorry, guys.<svg class="revision" viewBox="0 0 140 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 14Q71 11 137 8 95 9 7 11"/></svg></s>
+          <span class="reconsidered">Actually, I’m not.</span>
+        </div>
         <div class="actions">
           <a class="button" href="#selected-work">Have a look <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="social" href="https://www.linkedin.com/in/jayson-phillips/" target="_blank" rel="noopener noreferrer">
@@ -131,7 +142,24 @@
 
       <details class="project" id="critical-thinking">
         <summary>
-          <span class="sketch thinking"></span>
+          <span class="sketch thinking" aria-hidden="true">
+            <svg class="bright-idea" viewBox="0 0 256 256" fill="none">
+              <defs>
+                <radialGradient id="warm-light">
+                  <stop stop-color="#fff6bd" stop-opacity=".52"/><stop offset=".38" stop-color="#ffdb67" stop-opacity=".82"/>
+                  <stop offset=".73" stop-color="#ffcf32" stop-opacity=".25"/><stop offset="1" stop-color="#ffc222" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle class="shine" cx="123" cy="117" r="112" fill="url(#warm-light)"/>
+              <path class="sparks" d="M124 55l1-31M75 71 53 50M57 112 27 105M67 153 42 169M170 71 193 48M189 111 220 102M181 152 202 164"/>
+              <g class="second-thought">
+                <path fill="#ffdc62" d="M105 171C102 151 77 149 77 119C77 95 96 71 123 71 151 71 170 91 170 117 170 143 148 150 146 170Z"/>
+                <path d="M88 102 109 80M85 118 116 84M92 141 100 133M144 89 151 83M144 152 155 138M108 162 117 153M148 128 165 106" class="hatching"/>
+                <path class="filament" pathLength="1" d="M104 107C106 82 151 79 144 107C139 124 119 118 121 139"/>
+                <path class="full-stop" d="M121 154l-1 1"/>
+              </g>
+            </svg>
+          </span>
           <span class="project-title">Teaching critical thinking</span>
           <span class="question">I’d imagine most of us are quite good at picking apart an argument we disagree with. What about one we agree with?</span>
           <span class="toggle"></span>
@@ -255,6 +283,9 @@
             <h4>Cognitive</h4>
             <ul><li>Open-minded</li><li>Critical thinking</li><li>Creative</li></ul>
           </div>
+          <span class="reflection" hidden>
+            <span>What haven’t I said anything about?<svg viewBox="0 0 340 13" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9Q140-1 336 4Q195 3 29 12"/></svg></span>
+          </span>
         </div>
       </div>
     </section>
