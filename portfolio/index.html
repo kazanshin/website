@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jayson Phillips | School Leadership &amp; Learning Design</title>
+  <title>Jayson Phillips | School principal in Seoul</title>
   <meta name="author" content="Jayson Phillips">
-  <meta name="description" content="I’m Jayson Phillips, a school principal in Seoul and an Ed.M. candidate at Harvard. Explore my work in teacher development, critical thinking and school leadership.">
+  <meta name="description" content="I’m a principal in Seoul and an Ed.M. student at Harvard. Here’s what I’ve been up to with my head teachers, my students and a few of my classmates.">
   <link rel="canonical" href="https://jaysonphillips.com/portfolio/">
-  <meta property="og:title" content="Jayson Phillips | School Leadership &amp; Learning Design">
-  <meta property="og:description" content="Between theory and Monday morning. A Seoul principal’s work on teacher feedback, critical thinking and the everyday decisions behind a school.">
+  <meta property="og:title" content="Jayson Phillips | School principal in Seoul">
+  <meta property="og:description" content="How my head teachers ended up with homework, what I look for when I observe a class, and a video game a classmate and I made.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jaysonphillips.com/portfolio/">
   <meta property="og:image" content="https://jaysonphillips.com/portfolio/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Jayson Phillips, school leadership and learning design. A sketch of Seoul above an open notebook.">
+  <meta property="og:image:alt" content="Jayson Phillips, school principal in Seoul. A sketch of Seoul above an open notebook.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script src="daylight.js"></script>
   <link rel="stylesheet" href="portfolio.css">
   <script src="portfolio.js" defer></script>
 </head>
@@ -38,9 +39,29 @@
   <header class="wrap">
     <nav aria-label="Main">
       <a class="signature" href="#top">Jayson Phillips</a>
-      <a class="nav-link" href="#selected-work">Selected work</a>
-      <a class="nav-link" href="#approach">My approach</a>
+      <a class="nav-link" href="#selected-work">My work</a>
+      <a class="nav-link" href="#approach">Observation sheet</a>
       <a class="contact-link" href="#connect">Get in touch <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <details class="appearance" hidden>
+        <summary aria-label="Choose day or night mode" title="Choose day or night mode">
+          <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="var(--gold)"/>
+            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/>
+          </svg>
+          <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true">
+            <path d="M11 2a9.9 9.9 0 1 0 11 12A8 8 0 0 1 11 2Z" fill="currentColor" stroke-width="1"/>
+            <path d="M18 2v6m-3-3h6"/>
+          </svg>
+        </summary>
+        <div class="mode-picker">
+          <div role="group" aria-label="Appearance">
+            <button type="button" data-mode="auto">Auto</button>
+            <button type="button" data-mode="day">Day</button>
+            <button type="button" data-mode="night">Night</button>
+          </div>
+          <span id="mode-status" aria-live="polite"></span>
+        </div>
+      </details>
     </nav>
   </header>
 
@@ -51,10 +72,10 @@
           <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
           Seoul, South Korea <time id="clock" hidden></time>
         </p>
-        <h1 id="title">Between theory<br>and <em>Monday morning.<svg viewBox="0 0 430 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q167-4 350 6q45 2 75 10Q221 4 87 20l4-3-77 5Z"/><path d="M31 19Q198-3 429 17Q286 9 182 13L3 24Z"/></svg></em></h1>
-        <p class="bio">I’m <strong>Jayson Phillips</strong>, a school principal in Seoul and an Ed.M. candidate at Harvard. I design tools for teachers and study how students learn to think critically.</p>
+        <h1 id="title">Hey, I’m<br><em>Jayson Phillips.<svg viewBox="0 0 430 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q167-4 350 6q45 2 75 10Q221 4 87 20l4-3-77 5Z"/><path d="M31 19Q198-3 429 17Q286 9 182 13L3 24Z"/></svg></em></h1>
+        <p class="bio">I’m the principal of an English academy in Seoul with about 500 students and 30 staff. I’m also doing my Ed.M. at Harvard, which is how my head teachers ended up with homework.</p>
         <div class="actions">
-          <a class="button" href="#selected-work">Explore my work <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="#selected-work">Have a look <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="social" href="https://www.linkedin.com/in/jayson-phillips/" target="_blank" rel="noopener noreferrer">
             <svg class="in" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
@@ -63,22 +84,22 @@
 
       <details class="desk">
         <summary>
-          <img class="city" src="seoul.webp" width="1260" height="1008" fetchpriority="high" alt="">
+          <span class="city" aria-hidden="true"></span>
           <span class="caption">
             <svg viewBox="0 0 84 50" aria-hidden="true"><path d="M82 38C47 52 16 36 10 5M2 18 10 4l13 11"/></svg>
             <span class="closed-label">What’s on my desk?</span><span class="open-label">Close note</span>
           </span>
         </summary>
         <div class="note">
-          <span class="hand">In the works</span>
-          <p>I’m working on a <strong>UNepal</strong> course I’ll teach in March.</p>
+          <span class="hand">At the moment…</span>
+          <p>I’ve just started putting together a course I’ll be teaching at <strong>UNepal</strong> in March!</p>
         </div>
       </details>
     </section>
 
     <section class="work wrap" id="selected-work" aria-labelledby="work-title">
       <div class="section-head" id="case-snapshots">
-        <h2 id="work-title">Selected work<svg class="rays" aria-hidden="true"><use href="#rays"/></svg></h2>
+        <h2 id="work-title">What I’ve been up to<svg class="rays" aria-hidden="true"><use href="#rays"/></svg></h2>
         <button type="button" class="expand" hidden>
           <span>Expand all</span>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></svg>
@@ -88,16 +109,23 @@
       <details class="project" id="teacher-observation">
         <summary>
           <span class="sketch feedback"></span>
-          <span class="project-title">Teacher observation &amp; feedback</span>
-          <span class="question">What can a teacher actually use from a classroom observation?</span>
+          <span class="project-title">Observing teachers</span>
+          <span class="question">I was basically going into classes and looking for “good” and “bad” stuff.</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
           <div>
-            <p>Telling a teacher to be more engaging doesn’t give them much to try tomorrow. I’d much rather talk about a particular moment in a lesson. What did the teacher do? What did the students do next?</p>
-            <p>My classroom observation tool focuses on the routines and interactions that help students learn or get in their way. That gives the teacher and the observer something specific to work on together.</p>
+            <p>That’s probably a bit of an oversimplification, but what constituted “good” and “bad” was pretty much up to me.</p>
+            <p>So, one of the things I asked my head teachers to do was come up with a list of competencies they felt a teacher at our school should have. I did the same. We put everybody’s suggestions up on a board and eventually agreed on 12, which we grouped into four categories.</p>
+            <p>I’m really proud of the observation sheet we came up with. Something as simple as having the competencies right there beside the space I’m writing in has changed what I pay attention to. With my notes grouped together I can pick up on patterns and be a lot more specific in the feedback I give my teachers.</p>
+            <p>Am I commenting on the same thing over and over again? Is there an entire area of somebody’s teaching I’ve had absolutely nothing to say about? That second question in particular is as much a question about me as it is about the teacher.</p>
+            <a class="inline-link" href="#approach">See the 12 competencies <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <div class="margin"><span class="hand">The question I’d ask</span><p>What would you try differently if you taught that lesson again tomorrow?</p></div>
+          <div class="margin">
+            <span class="hand">An example from my notes</span>
+            <p>How much time do you give a student to try reading a word before you jump in and correct them?</p>
+            <p>And how much time do you give them when you’re running out of time yourself?</p>
+          </div>
         </div>
       </details>
 
@@ -105,69 +133,128 @@
         <summary>
           <span class="sketch thinking"></span>
           <span class="project-title">Teaching critical thinking</span>
-          <span class="question">How do you teach critical thinking without turning it into a poster on the wall?</span>
+          <span class="question">I’d imagine most of us are quite good at picking apart an argument we disagree with. What about one we agree with?</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
           <div>
-            <p>A student can give the right answer and leave you with very little idea of how they got there.</p>
-            <p>In my graduate work, I looked at how college instructors can make students’ reasoning visible, how students can practice it, and how a program can assess it.</p>
+            <p>I’ve become quite interested in the distinction between being able to think critically and being inclined to do so. I’m particularly curious about how you’d go about teaching the latter.</p>
+            <p>A few classmates and I looked at how a university in Nepal might teach critical thinking. Should it have its own course? Should faculty teach it in their respective disciplines? How would anybody know whether or not the students were getting any better at it?</p>
+            <p>We ended up recommending a required first-year course. We also suggested that faculty get together before the course even started and work out how they’d assess critical thinking in their own subjects.</p>
           </div>
-          <div class="margin"><span class="hand">A question for a syllabus</span><p>Where will students get to practice the thinking we’ll ask them to show on the final assessment?</p></div>
+          <div class="margin">
+            <span class="hand">Incidentally…</span>
+            <p>We’d gone to the trouble of coming up with a way to rank the alternatives. Everybody we interviewed wanted to do all of them!</p>
+          </div>
         </div>
       </details>
 
       <details class="project" id="school-leadership">
         <summary>
           <span class="sketch school"></span>
-          <span class="project-title">School leadership &amp; operations</span>
-          <span class="question">Who follows up when a student needs help?</span>
+          <span class="project-title">Teaching my head teachers</span>
+          <span class="question">So, about that homework…</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
           <div>
-            <p>It’s easy for everyone to agree that a student needs help. It takes a little more work to agree on who’s going to call home, what the teacher needs to know and when someone will check back in.</p>
-            <p>That’s the part of school leadership I work on. I build routines for reporting, parent communication and student follow-up, and I work on staffing and teacher support.</p>
+            <p>In the past I’d spend a session or two going over a new head teacher’s responsibilities with them. After that, we’d discuss things as they came up.</p>
+            <p>While taking a comparative education course at Harvard I kept coming across things I wanted to try at our school. I ended up putting together a course for my incoming head teachers. We met once a month for six sessions. Each of us had a reading to do and some questions to answer beforehand, and we’d do an activity together when we met.</p>
+            <p>The observation sheet came out of our third session. After the fourth we started putting together a professional development library for our teachers.</p>
           </div>
-          <div class="margin"><span class="hand">In Seoul</span><p>My work spans K–8 curriculum and teacher development in an English language academy with 500+ students and 30+ staff.</p></div>
+          <div class="margin">
+            <span class="hand">How’d it go?</span>
+            <p>Frankly, we came up with so many new ideas in those meetings that I started wondering if I should be counting them as a way of measuring how well the course was going!</p>
+          </div>
         </div>
       </details>
 
       <details class="project" id="research-interests">
         <summary>
           <span class="sketch globe"></span>
-          <span class="project-title">Research interests</span>
-          <span class="question">How do different countries support students who’ve already met the learning goal?</span>
+          <span class="project-title">Advanced learners</span>
+          <span class="question">What do you do with the kid who’s already finished?</span>
           <span class="toggle"></span>
         </summary>
         <div class="answer">
           <div>
-            <p>I’m interested in how schools in different education systems support advanced learners over time. Once a student is proficient, how do we keep the work challenging? What sustains their motivation?</p>
-            <p>I’m also curious about where AI can responsibly help teachers design lessons and assess student work. These are open questions for me.</p>
+            <p>I was often that kid. One of my elementary school teachers let me do independent research on whatever I happened to be interested in at the time. I quite enjoyed it. For whatever reason it didn’t last, and I went back to doing what everybody else was doing.</p>
+            <p>For a course called How People Learn, I put together a proposal for some of our more advanced first graders. If they can get through the vocabulary and writing portion of our English curriculum in less time, I’d like to give them a say in what they do with the time they’ve freed up.</p>
           </div>
-          <div class="margin"><span class="hand">Beyond one classroom</span><p>What would an international education program need to understand about a school before asking its teachers to change how they teach?</p></div>
+          <div class="margin">
+            <span class="hand">What I had in mind</span>
+            <p>They’d choose a topic, research it, write about it in a format of their choosing (a news report, a diary entry, even a work of fiction) and teach the rest of us about it.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="project" id="getting-by">
+        <summary>
+          <svg class="gamepad" viewBox="0 0 100 100" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-9 50 50)">
+              <path d="M49 35c0-13 22-4 20-14S48 18 58 7"/>
+              <path d="M22 34c-8 4-20 47-13 52 8 6 18-7 25-17l33 1c9 10 15 22 23 15 6-6-3-45-12-50-6-4-14-1-27-1-10 1-21-3-29 0Z"/>
+              <path d="M26 42h6l.2 7 7 .3v6l-7 .3v7l-6 .1-.2-7-7 .2v-6l7-1Z" fill="var(--gold)"/>
+              <circle cx="64" cy="55" r="5" fill="var(--gold)"/><circle cx="76" cy="47" r="5" fill="var(--gold)"/>
+              <path d="M45 60l4-.4m5 .1 3-.6M10 76l9-9m-8 15 10-11m-7 13 11-11m55-5 9 8m-8-3 9 9M21 28l-5-8m15 6-1-10m52 11 9-7"/>
+            </g>
+          </svg>
+          <span class="project-title">Getting By</span>
+          <span class="question">A classmate and I made a video game about poverty and education.</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <div>
+            <p>We spent quite a bit of time trying to keep our own moral judgements about the decisions you make out of the game.</p>
+            <p>Of course, we’re also the two people who decided which options you’d have in the first place.</p>
+            <a class="inline-link" href="https://kazanshin.github.io/getting-by/" target="_blank" rel="noopener noreferrer">Play Getting By <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="margin">
+            <span class="hand">If you play it…</span>
+            <p>I’d be interested to know if there was a point where you wanted to do something we hadn’t given you the option of doing.</p>
+          </div>
         </div>
       </details>
     </section>
 
     <section class="approach wrap" id="approach" aria-labelledby="approach-title">
       <div>
-        <p class="eyebrow">My approach</p>
-        <h2 id="approach-title">Better learning should be <em>easier to repeat.</em></h2>
-        <p>Teachers need room to use their judgment. They also have to get through a busy school day. I’m interested in the decisions we can make once, together, so a teacher doesn’t have to solve the same problem every Monday morning.</p>
-        <p>That’s where the work gets difficult. That’s also where it gets interesting.</p>
+        <p class="eyebrow">The observation sheet</p>
+        <h2 id="approach-title">What’s the <em>squiggly line</em> for?</h2>
+        <p>Say a teacher goes off on a tangent to answer a student’s question. I’ve actually written that down as a positive in my notes. I can also think of any number of situations where it would derail a lesson.</p>
+        <p>So, beside each group of competencies I’ve got three places to write down what the teacher did. Sometimes I’m really not sure what effect it had. That gets a squiggly line.</p>
+        <p>It makes for a much more interesting discussion afterwards. I can ask the teacher what prompted them to go off on that tangent and what they thought the kids got out of it.</p>
+        <ul class="legend">
+          <li><b>+</b> Reinforces learning</li>
+          <li><b>~</b> Unclear or inconsistent impact</li>
+          <li><b>−</b> Disrupts learning</li>
+        </ul>
       </div>
       <div class="notebook">
-        <h3>Looking at a lesson</h3>
-        <div class="lenses" role="group" aria-label="Choose a perspective" hidden>
-          <button type="button" aria-pressed="true" aria-controls="students">Student</button>
-          <button type="button" aria-pressed="false" aria-controls="teachers">Teacher</button>
-          <button type="button" aria-pressed="false" aria-controls="leaders">School leader</button>
+        <h3>Our 12 teacher competencies</h3>
+        <div class="lenses" role="group" aria-label="Choose a group of competencies" hidden>
+          <button type="button" aria-pressed="true" aria-controls="instructional">Instructional</button>
+          <button type="button" aria-pressed="false" aria-controls="relational">Relational</button>
+          <button type="button" aria-pressed="false" aria-controls="professional">Professional</button>
+          <button type="button" aria-pressed="false" aria-controls="cognitive">Cognitive</button>
         </div>
         <div class="prompts" aria-live="polite">
-          <div id="students"><h4>Student</h4><p>What can I do now that I couldn’t do at the start of the lesson? Can I explain how I did it?</p></div>
-          <div id="teachers"><h4>Teacher</h4><p>Where did my students get stuck? What’s one thing I could try differently tomorrow?</p></div>
-          <div id="leaders"><h4>School leader</h4><p>What would another teacher need to try this in their classroom? How can I make time for that?</p></div>
+          <div id="instructional">
+            <h4>Instructional</h4>
+            <ul><li>Lesson clarity and understanding</li><li>Engaging</li><li>Knowledgeable</li></ul>
+          </div>
+          <div id="relational">
+            <h4>Relational</h4>
+            <ul><li>Student rapport</li><li>Environment and behaviour management</li><li>Socio-emotional awareness</li></ul>
+          </div>
+          <div id="professional">
+            <h4>Professional</h4>
+            <ul><li>Reflective</li><li>Collaborative</li><li>Responsible</li></ul>
+          </div>
+          <div id="cognitive">
+            <h4>Cognitive</h4>
+            <ul><li>Open-minded</li><li>Critical thinking</li><li>Creative</li></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -176,8 +263,8 @@
       <div class="wrap">
         <div class="invitation">
           <div>
-            <h2 id="connect-title">Let’s talk.</h2>
-            <p>Working on a question like one of these? I’d love to hear what you’re trying in your classroom, school or research.</p>
+            <h2 id="connect-title">Say hi!</h2>
+            <p>If you’ve got an observation sheet you’re particularly happy with, I’d love to see it. I’m always happy to chat about any of the other stuff on here as well!</p>
           </div>
           <div class="reach">
             <a class="email" href="mailto:me@jaysonphillips.com">me@jaysonphillips.com <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>

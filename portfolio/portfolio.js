@@ -12,6 +12,20 @@ function showTime() {
 showTime();
 clock.hidden = false;
 
+const appearance = document.querySelector('.appearance');
+appearance.hidden = false;
+appearance.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && appearance.open) {
+    appearance.open = false;
+    appearance.querySelector('summary').focus();
+  }
+});
+function dismissPicker(event) {
+  if (!appearance.contains(event.target)) appearance.open = false;
+}
+document.addEventListener('pointerdown', dismissPicker);
+document.addEventListener('focusin', dismissPicker);
+
 const projects = Array.from(document.querySelectorAll('.project'));
 const expand = document.querySelector('.expand');
 function updateExpandButton() {
