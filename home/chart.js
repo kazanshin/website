@@ -88,6 +88,9 @@
       if(keys.includes(buffer)){
         const match=buffer;
         clear();
+        // A typed code explicitly hands control back to the sky. Otherwise
+        // Space can reopen the last focused button instead of jumping.
+        if(document.activeElement?.matches('button,a'))document.activeElement.blur();
         run(match==='tjdnf'?'서울':match);
       } else if(buffer==='g') {
         pending=setTimeout(()=>{if(buffer==='g')shortcut('g');},510);
