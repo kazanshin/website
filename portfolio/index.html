@@ -1,930 +1,201 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>I Build the Systems Behind Better Learning | Jayson Phillips</title>
-  <meta name="description" content="A selected portfolio of professional work by Jayson Phillips across school leadership, teacher development, critical thinking pedagogy, ESL/EFL, and international education." />
-  <meta name="author" content="Jayson Phillips" />
-
-  <!--
-    This page is intentionally self-contained.
-    No external images, PDFs, JavaScript libraries, or extra HTML pages are required.
-    Upload this file as /portfolio/index.html and it will work as-is.
-  -->
-
-  <meta property="og:title" content="Education Leadership & Learning Design Portfolio | Jayson Phillips" />
-  <meta property="og:description" content="Selected professional work across school leadership, teacher development, critical thinking pedagogy, ESL/EFL, and international education." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jaysonphillips.com/portfolio/" />
-
-  <style>
-    :root {
-      --bg: #07111f;
-      --bg-soft: #0d1a2d;
-      --bg-card: rgba(13, 26, 45, 0.82);
-      --ink: #f4efe5;
-      --muted: #b8c3d4;
-      --quiet: #8794aa;
-      --line: rgba(244, 239, 229, 0.15);
-      --accent: #c8a96a;
-      --accent-soft: rgba(200, 169, 106, 0.15);
-      --blue-soft: rgba(106, 161, 200, 0.14);
-      --green-soft: rgba(112, 173, 137, 0.14);
-      --red-soft: rgba(193, 98, 86, 0.12);
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --max: 1120px;
-      --font-main: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--font-main);
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(200, 169, 106, 0.18), transparent 30rem),
-        radial-gradient(circle at 86% 18%, rgba(106, 161, 200, 0.14), transparent 32rem),
-        radial-gradient(circle at 50% 104%, rgba(112, 173, 137, 0.10), transparent 38rem),
-        var(--bg);
-    }
-
-    a {
-      color: inherit;
-      text-decoration-color: rgba(200, 169, 106, 0.72);
-      text-underline-offset: 0.22em;
-    }
-
-    a:hover { text-decoration-color: var(--ink); }
-
-    .shell {
-      width: min(var(--max), calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -999px;
-      top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
-      z-index: 100;
-    }
-
-    .skip-link:focus { left: 12px; }
-
-    header { padding: 24px 0 18px; }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 780;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: linear-gradient(145deg, rgba(200, 169, 106, 0.26), rgba(106, 161, 200, 0.14));
-      color: var(--accent);
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      box-shadow: 0 0 28px rgba(200, 169, 106, 0.12);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .nav-links a { text-decoration: none; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.16fr) minmax(280px, 0.84fr);
-      gap: 34px;
-      align-items: stretch;
-      padding: 70px 0 46px;
-    }
-
-    .eyebrow {
-      margin: 0 0 18px;
-      color: var(--accent);
-      font-weight: 780;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-    }
-
-    h1, h2, h3 { margin: 0; line-height: 1.08; }
-
-    h1 {
-      max-width: 880px;
-      font-family: var(--font-serif);
-      font-size: clamp(3rem, 6vw, 6.2rem);
-      font-weight: 620;
-      letter-spacing: -0.055em;
-    }
-
-    h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3vw, 3rem);
-      font-weight: 620;
-      letter-spacing: -0.035em;
-    }
-
-    h3 {
-      font-size: 1.18rem;
-      letter-spacing: -0.015em;
-    }
-
-    p { margin: 0; }
-
-    .hero-copy {
-      max-width: 735px;
-      margin-top: 24px;
-      color: var(--muted);
-      font-size: clamp(1.08rem, 1.55vw, 1.28rem);
-    }
-
-    .hero-copy p + p { margin-top: 16px; }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 12px 18px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(244, 239, 229, 0.06);
-      color: var(--ink);
-      font-weight: 740;
-      text-decoration: none;
-      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: rgba(200, 169, 106, 0.55);
-      background: rgba(244, 239, 229, 0.10);
-    }
-
-    .button.primary {
-      border-color: transparent;
-      background: var(--accent);
-      color: #10131b;
-    }
-
-    .hero-panel {
-      position: relative;
-      min-height: 100%;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(170deg, rgba(244, 239, 229, 0.08), transparent 42%),
-        rgba(13, 26, 45, 0.76);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: -120px -80px auto auto;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(200, 169, 106, 0.15);
-      filter: blur(2px);
-    }
-.hero-image-wrap {
-  position: relative;
-  z-index: 1;
-  padding: 18px 18px 0;
-}
-
-.hero-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: rgba(244, 239, 229, 0.06);
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
-}
-    .panel-inner {
-      position: relative;
-      display: grid;
-      gap: 18px;
-      padding: 28px;
-    }
-
-    .panel-title {
-      color: var(--accent);
-      font-weight: 780;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      font-size: 0.76rem;
-    }
-
-    .focus-list {
-      display: grid;
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .focus-list li {
-      padding: 14px 15px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: rgba(7, 17, 31, 0.28);
-      color: var(--muted);
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .stat {
-      min-height: 104px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(244, 239, 229, 0.055);
-    }
-
-    .stat strong {
-      display: block;
-      font-family: var(--font-serif);
-      color: var(--ink);
-      font-size: 1.9rem;
-      line-height: 1;
-      letter-spacing: -0.04em;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 8px;
-      color: var(--quiet);
-      font-size: 0.9rem;
-      line-height: 1.35;
-    }
-
-    section { padding: 56px 0; }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 26px;
-    }
-
-    .section-head p {
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .work-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--bg-card);
-      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.20);
-    }
-
-    .work-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(145deg, var(--accent-soft), transparent 50%);
-      opacity: 0.7;
-      pointer-events: none;
-    }
-
-    .work-card:nth-child(2)::after,
-    .work-card:nth-child(5)::after { background: linear-gradient(145deg, var(--blue-soft), transparent 50%); }
-    .work-card:nth-child(3)::after,
-    .work-card:nth-child(6)::after { background: linear-gradient(145deg, var(--green-soft), transparent 50%); }
-    .work-card:nth-child(4)::after { background: linear-gradient(145deg, var(--red-soft), transparent 50%); }
-
-    .work-card-content, .work-card-footer {
-      position: relative;
-      z-index: 1;
-      padding: 24px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 5px 10px;
-      border: 1px solid rgba(244, 239, 229, 0.16);
-      border-radius: 999px;
-      color: var(--muted);
-      background: rgba(7, 17, 31, 0.24);
-      font-size: 0.78rem;
-      font-weight: 720;
-    }
-
-    .work-card p {
-      margin-top: 14px;
-      color: var(--muted);
-    }
-
-    .work-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .status {
-      color: var(--quiet);
-      font-size: 0.88rem;
-    }
-
-    .card-link {
-      color: var(--accent);
-      font-weight: 780;
-      text-decoration: none;
-    }
-
-    .card-link:hover { color: var(--ink); }
-
-    .note-box {
-      margin-top: 24px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(244, 239, 229, 0.055);
-      color: var(--muted);
-    }
-
-    .note-box strong { color: var(--ink); }
-
-    .snapshot-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .snapshot {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(13, 26, 45, 0.62);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
-      overflow: hidden;
-    }
-
-    .snapshot summary {
-      cursor: pointer;
-      padding: 22px 24px;
-      list-style: none;
-    }
-
-    .snapshot summary::-webkit-details-marker { display: none; }
-
-    .snapshot summary::after {
-      content: "+";
-      float: right;
-      color: var(--accent);
-      font-size: 1.3rem;
-      line-height: 1;
-    }
-
-    .snapshot[open] summary::after { content: "–"; }
-
-    .snapshot-title {
-      display: block;
-      color: var(--ink);
-      font-size: 1.08rem;
-      font-weight: 780;
-      letter-spacing: -0.015em;
-    }
-
-    .snapshot-subtitle {
-      display: block;
-      margin-top: 6px;
-      color: var(--quiet);
-      font-size: 0.94rem;
-    }
-
-    .snapshot-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding: 0 24px 24px;
-      color: var(--muted);
-    }
-
-    .snapshot-body h4 {
-      margin: 0 0 8px;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.76rem;
-    }
-
-    .snapshot-body ul {
-      margin: 0;
-      padding-left: 1.1rem;
-    }
-
-    .snapshot-body li + li { margin-top: 7px; }
-
-    .approach {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .principles {
-      display: grid;
-      gap: 14px;
-    }
-
-    .principle {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: rgba(244, 239, 229, 0.055);
-    }
-
-    .principle p {
-      margin-top: 8px;
-      color: var(--muted);
-    }
-
-    .connect-box {
-      padding: 34px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(145deg, rgba(200, 169, 106, 0.13), transparent 44%),
-        rgba(13, 26, 45, 0.76);
-      box-shadow: var(--shadow);
-    }
-
-    .connect-box p {
-      max-width: 760px;
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    footer {
-      padding: 34px 0 42px;
-      color: var(--quiet);
-      border-top: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-.thesis-section {
-  margin-top: 46px;
-  margin-bottom: 56px;
-  padding: 34px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background:
-    linear-gradient(135deg, rgba(200, 169, 106, 0.12), rgba(244, 239, 229, 0.035)),
-    rgba(255, 255, 255, 0.035);
-  box-shadow: var(--shadow-soft);
-}
-
-.thesis-section .eyebrow {
-  margin-bottom: 12px;
-}
-
-.thesis-section h2 {
-  margin: 0 0 18px;
-  font-size: clamp(1.6rem, 3vw, 2.35rem);
-  letter-spacing: -0.04em;
-}
-
-.thesis-section p {
-  max-width: 880px;
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 1.08rem;
-  line-height: 1.75;
-}
-
-. p:last-child {
-  margin-bottom: 0;
-  color: var(--text);
-}
-    
-    @media (max-width: 860px) {
-      .hero,
-      .approach,
-      .snapshot-body { grid-template-columns: 1fr; }
-
-      .hero { padding-top: 46px; }
-      .work-grid { grid-template-columns: 1fr; }
-      .section-head { align-items: start; flex-direction: column; }
-    }
-
-    @media (max-width: 560px) {
-      .shell { width: min(var(--max), calc(100% - 28px)); }
-      .nav { align-items: flex-start; flex-direction: column; }
-      .hero-actions .button,
-      .contact-actions .button { width: 100%; }
-      .stat-grid { grid-template-columns: 1fr; }
-      .work-card-footer { align-items: flex-start; flex-direction: column; }
-      .connect-box { padding: 24px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jayson Phillips | School Leadership &amp; Learning Design</title>
+  <meta name="author" content="Jayson Phillips">
+  <meta name="description" content="I’m Jayson Phillips, a school principal in Seoul and an Ed.M. candidate at Harvard. Explore my work in teacher development, critical thinking and school leadership.">
+  <link rel="canonical" href="https://jaysonphillips.com/portfolio/">
+  <meta property="og:title" content="Jayson Phillips | School Leadership &amp; Learning Design">
+  <meta property="og:description" content="Between theory and Monday morning. A Seoul principal’s work on teacher feedback, critical thinking and the everyday decisions behind a school.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaysonphillips.com/portfolio/">
+  <meta property="og:image" content="https://jaysonphillips.com/portfolio/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Jayson Phillips, school leadership and learning design. A sketch of Seoul above an open notebook.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fcfaf4">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="rays" viewBox="0 0 39 36">
+      <path d="M4 19 9 3M15 23 30 8M20 33l15-5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/>
+      <circle cx="6.7" cy="7" r="1.72" fill="var(--surface)"/>
+      <path fill="var(--surface)" d="M5.2 10h3v9h-3zM10 10h2.9v1.25a3.35 3.35 0 0 1 3-1.5c2.9 0 3.5 1.8 3.5 4.4V19h-3v-4.35c0-1.04-.02-2.39-1.5-2.39-1.51 0-1.88 1.13-1.88 2.32V19H10Z"/>
+    </symbol>
+  </svg>
 
-  <header class="shell">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="/" aria-label="Jayson Phillips home">
-        <span class="brand-mark">JP</span>
-        <span>Jayson Phillips</span>
-      </a>
-      <div class="nav-links">
-        <a href="#selected-work">Selected Work</a>
-        <a href="#case-snapshots">Case Snapshots</a>
-        <a href="#approach">Approach</a>
-        <a href="#connect">Connect</a>
-      </div>
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a class="signature" href="#top">Jayson Phillips</a>
+      <a class="nav-link" href="#selected-work">Selected work</a>
+      <a class="nav-link" href="#approach">My approach</a>
+      <a class="contact-link" href="#connect">Get in touch <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="shell hero" aria-labelledby="page-title">
+    <section aria-labelledby="title" class="hero wrap">
+      <div class="intro">
+        <p class="location">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Seoul, South Korea <time id="clock" hidden></time>
+        </p>
+        <h1 id="title">Between theory<br>and <em>Monday morning.<svg viewBox="0 0 430 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q167-4 350 6q45 2 75 10Q221 4 87 20l4-3-77 5Z"/><path d="M31 19Q198-3 429 17Q286 9 182 13L3 24Z"/></svg></em></h1>
+        <p class="bio">I’m <strong>Jayson Phillips</strong>, a school principal in Seoul and an Ed.M. candidate at Harvard. I design tools for teachers and study how students learn to think critically.</p>
+        <div class="actions">
+          <a class="button" href="#selected-work">Explore my work <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="social" href="https://www.linkedin.com/in/jayson-phillips/" target="_blank" rel="noopener noreferrer">
+            <svg class="in" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <details class="desk">
+        <summary>
+          <img class="city" src="seoul.webp" width="1260" height="1008" fetchpriority="high" alt="">
+          <span class="caption">
+            <svg viewBox="0 0 84 50" aria-hidden="true"><path d="M82 38C47 52 16 36 10 5M2 18 10 4l13 11"/></svg>
+            <span class="closed-label">What’s on my desk?</span><span class="open-label">Close note</span>
+          </span>
+        </summary>
+        <div class="note">
+          <span class="hand">In the works</span>
+          <p>I’m working on a <strong>UNepal</strong> course I’ll teach in March.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="work wrap" id="selected-work" aria-labelledby="work-title">
+      <div class="section-head" id="case-snapshots">
+        <h2 id="work-title">Selected work<svg class="rays" aria-hidden="true"><use href="#rays"/></svg></h2>
+        <button type="button" class="expand" hidden>
+          <span>Expand all</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></svg>
+        </button>
+      </div>
+
+      <details class="project" id="teacher-observation">
+        <summary>
+          <span class="sketch feedback"></span>
+          <span class="project-title">Teacher observation &amp; feedback</span>
+          <span class="question">What can a teacher actually use from a classroom observation?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <div>
+            <p>Telling a teacher to be more engaging doesn’t give them much to try tomorrow. I’d much rather talk about a particular moment in a lesson. What did the teacher do? What did the students do next?</p>
+            <p>My classroom observation tool focuses on the routines and interactions that help students learn or get in their way. That gives the teacher and the observer something specific to work on together.</p>
+          </div>
+          <div class="margin"><span class="hand">The question I’d ask</span><p>What would you try differently if you taught that lesson again tomorrow?</p></div>
+        </div>
+      </details>
+
+      <details class="project" id="critical-thinking">
+        <summary>
+          <span class="sketch thinking"></span>
+          <span class="project-title">Teaching critical thinking</span>
+          <span class="question">How do you teach critical thinking without turning it into a poster on the wall?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <div>
+            <p>A student can give the right answer and leave you with very little idea of how they got there.</p>
+            <p>In my graduate work, I looked at how college instructors can make students’ reasoning visible, how students can practice it, and how a program can assess it.</p>
+          </div>
+          <div class="margin"><span class="hand">A question for a syllabus</span><p>Where will students get to practice the thinking we’ll ask them to show on the final assessment?</p></div>
+        </div>
+      </details>
+
+      <details class="project" id="school-leadership">
+        <summary>
+          <span class="sketch school"></span>
+          <span class="project-title">School leadership &amp; operations</span>
+          <span class="question">Who follows up when a student needs help?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <div>
+            <p>It’s easy for everyone to agree that a student needs help. It takes a little more work to agree on who’s going to call home, what the teacher needs to know and when someone will check back in.</p>
+            <p>That’s the part of school leadership I work on. I build routines for reporting, parent communication and student follow-up, and I work on staffing and teacher support.</p>
+          </div>
+          <div class="margin"><span class="hand">In Seoul</span><p>My work spans K–8 curriculum and teacher development in an English language academy with 500+ students and 30+ staff.</p></div>
+        </div>
+      </details>
+
+      <details class="project" id="research-interests">
+        <summary>
+          <span class="sketch globe"></span>
+          <span class="project-title">Research interests</span>
+          <span class="question">How do different countries support students who’ve already met the learning goal?</span>
+          <span class="toggle"></span>
+        </summary>
+        <div class="answer">
+          <div>
+            <p>I’m interested in how schools in different education systems support advanced learners over time. Once a student is proficient, how do we keep the work challenging? What sustains their motivation?</p>
+            <p>I’m also curious about where AI can responsibly help teachers design lessons and assess student work. These are open questions for me.</p>
+          </div>
+          <div class="margin"><span class="hand">Beyond one classroom</span><p>What would an international education program need to understand about a school before asking its teachers to change how they teach?</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="approach wrap" id="approach" aria-labelledby="approach-title">
       <div>
-        <p class="eyebrow">Education Leadership · Learning Design · International Education</p>
-        <h1 id="page-title">Education Leadership & Learning Design Portfolio</h1>
-        <div class="hero-copy">
-          <p>I’m an education leader, school principal, and Harvard Ed.M. candidate based in Seoul. My work lives in the messy middle between ideas and reality: teachers, students, parents, curriculum, operations, assessment, communication, and the systems that either help learning happen or quietly get in its way.</p>
-          <p>I’m interested in education that is thoughtful without being precious, practical without being shallow, and ambitious without pretending schools run on slogans.</p>
-        </div>
-        <div class="hero-actions" aria-label="Page actions">
-          <a class="button primary" href="#selected-work">View selected work</a>
-          <a class="button" href="mailto:me@jaysonphillips.com">Contact</a>
-        </div>
+        <p class="eyebrow">My approach</p>
+        <h2 id="approach-title">Better learning should be <em>easier to repeat.</em></h2>
+        <p>Teachers need room to use their judgment. They also have to get through a busy school day. I’m interested in the decisions we can make once, together, so a teacher doesn’t have to solve the same problem every Monday morning.</p>
+        <p>That’s where the work gets difficult. That’s also where it gets interesting.</p>
       </div>
-
-    <aside class="hero-panel" aria-label="Current professional focus">
-  <div class="hero-image-wrap">
-    <img class="hero-image" src="image.png" alt="Jayson Phillips" />
-  </div>
-
-  <div class="panel-inner">
-    <p class="panel-title">Current focus</p>
-          <ul class="focus-list">
-            <li>School leadership and practical improvement systems</li>
-            <li>Teacher observation, coaching, and feedback design</li>
-            <li>Critical thinking pedagogy and assessment</li>
-            <li>International education, AI in education, and advanced learner development</li>
-          </ul>
-          <div class="stat-grid" aria-label="Professional context">
-            <div class="stat">
-              <strong>500+</strong>
-              <span>students in a large Seoul ESL/EFL academy context</span>
-            </div>
-            <div class="stat">
-              <strong>30+</strong>
-              <span>staff across teaching, administration, and leadership roles</span>
-            </div>
-            <div class="stat">
-              <strong>K–8</strong>
-              <span>curriculum, teacher development, and instructional systems</span>
-            </div>
-            <div class="stat">
-              <strong>Ed.M.</strong>
-              <span>Harvard Graduate School of Education candidate</span>
-            </div>
-          </div>
+      <div class="notebook">
+        <h3>Looking at a lesson</h3>
+        <div class="lenses" role="group" aria-label="Choose a perspective" hidden>
+          <button type="button" aria-pressed="true" aria-controls="students">Student</button>
+          <button type="button" aria-pressed="false" aria-controls="teachers">Teacher</button>
+          <button type="button" aria-pressed="false" aria-controls="leaders">School leader</button>
         </div>
-      </aside>
-    </section>
-
-    <section id="selected-work" class="shell" aria-labelledby="selected-work-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Selected Work</p>
-          <h2 id="selected-work-title">Selected work, built from real problems.</h2>
-          <p>These projects come from the places where school leadership, learning design, teacher development, and research actually meet.</p>
-        </div>
-       
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card">
-          <div class="work-card-content">
-            <div class="tag-row"><span class="tag">Higher Education</span><span class="tag">Critical Thinking</span></div>
-            <h3>Critical Thinking Pedagogy</h3>
-            <p>How do you teach critical thinking without turning it into a poster on the wall? This work explores classroom routines, assessment design, and institutional supports that make thinking visible enough to teach, practice, and improve.</p>
-          </div>
-          <div class="work-card-footer">
-            <span class="status">Case snapshot included below</span>
-            <a class="card-link" href="#critical-thinking">Jump to snapshot</a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-card-content">
-            <div class="tag-row"><span class="tag">Teacher Development</span><span class="tag">Feedback Systems</span></div>
-            <h3>Teacher Observation & Feedback Systems</h3>
-            <p>A tool for observing what actually matters in a classroom: the teacher moves, student behaviors, routines, and friction points that promote or disrupt learning.</p>
-          </div>
-          <div class="work-card-footer">
-            <span class="status">Case snapshot included below</span>
-            <a class="card-link" href="#teacher-observation">Jump to snapshot</a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-card-content">
-            <div class="tag-row"><span class="tag">School Leadership</span><span class="tag">Operations</span></div>
-            <h3>School Leadership & Operations</h3>
-            <p>The unglamorous machinery of school improvement: reporting, parent communication, staffing, teacher support, student follow-up, and the small systems that determine whether good intentions survive Monday morning.</p>
-          </div>
-          <div class="work-card-footer">
-            <span class="status">Case snapshot included below</span>
-            <a class="card-link" href="#school-leadership">Jump to snapshot</a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-card-content">
-            <div class="tag-row"><span class="tag">Research Interests</span><span class="tag">International Education</span></div>
-            <h3>International Education & Research Interests</h3>
-            <p>Current areas of interest include advanced learner development, AI in education, critical thinking, assessment, and long-term talent development across educational systems.</p>
-          </div>
-          <div class="work-card-footer">
-            <span class="status">Case snapshot included below</span>
-            <a class="card-link" href="#research-interests">Jump to snapshot</a>
-          </div>
-        </article>
-
-      </div>
-
-     
-    </section>
-
-<section class="shell thesis-section" aria-labelledby="thesis-title">
-  <p class="eyebrow">What I keep coming back to</p>
-  <h2 id="thesis-title">Better learning should be easier to repeat.</h2>
-
-  <p>
-    Schools do not usually fail because nobody cares. They fail because care does not automatically become structure.
-  </p>
-
-  <p>
-    Good intentions need systems. Teachers need tools they can actually use. Students need routines that help them think, not just comply. 
-    Leaders need ways to make judgment more consistent without turning schools into machines. 
-    That's the work I keep coming back to: building practical systems that make better learning easier to notice, support, and sustain.
-
-    I'm interested in the space between theory and Monday morning, where research, school leadership, teacher development, curriculum, communication, and operational reality all collide.
-  </p>
-
-  <p>
-    That's where the work gets difficult. That's also where it gets interesting.
-  </p>
-</section>
-    
-    <section id="case-snapshots" class="shell" aria-labelledby="case-snapshots-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Case Snapshots</p>
-          <h2 id="case-snapshots-title">What the work shows.</h2>
-        </div>
-  
-      </div>
-
-      <div class="snapshot-grid">
-        <details id="critical-thinking" class="snapshot" open>
-          <summary>
-            <span class="snapshot-title">Critical Thinking Pedagogy</span>
-            <span class="snapshot-subtitle">Graduate-level synthesis of instruction, assessment, and institutional implementation.</span>
-          </summary>
-          <div class="snapshot-body">
-            <div>
-              <h4>Focus</h4>
-              <ul>
-                <li>Designing instruction that makes thinking visible rather than assuming it develops automatically.</li>
-                <li>Connecting classroom-level pedagogy with program-level expectations and assessment practices.</li>
-                <li>Translating critical thinking research into usable routines for instructors and students.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>What it demonstrates</h4>
-              <ul>
-                <li>Ability to synthesize research into practical educational design.</li>
-                <li>Interest in higher education reform and international institutional capacity-building.</li>
-                <li>Clear bridge between theory, implementation, and assessment.</li>
-              </ul>
-            </div>
-          </div>
-        </details>
-
-        <details id="teacher-observation" class="snapshot">
-          <summary>
-            <span class="snapshot-title">Teacher Observation & Feedback Systems</span>
-            <span class="snapshot-subtitle">A practical framework for observing teaching through the lens of learning.</span>
-          </summary>
-          <div class="snapshot-body">
-            <div>
-              <h4>Focus</h4>
-              <ul>
-                <li>Observing specific teacher and student behaviors that promote or disrupt learning.</li>
-                <li>Reducing vague feedback by naming concrete teaching moves and their likely effects.</li>
-                <li>Supporting leaders in giving feedback that is clear, fair, and actionable.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>What it demonstrates</h4>
-              <ul>
-                <li>Instructional leadership grounded in classroom reality.</li>
-                <li>System design for teacher development rather than one-off evaluation.</li>
-                <li>Commitment to humane, evidence-informed professional feedback.</li>
-              </ul>
-            </div>
-          </div>
-        </details>
-
-        <details id="school-leadership" class="snapshot">
-          <summary>
-            <span class="snapshot-title">School Leadership & Operations</span>
-            <span class="snapshot-subtitle">Academic systems, communication, staffing, and process improvement.</span>
-          </summary>
-          <div class="snapshot-body">
-            <div>
-              <h4>Focus</h4>
-              <ul>
-                <li>Building systems for reporting, parent communication, teacher support, and daily academic operations.</li>
-                <li>Improving consistency without flattening teacher judgment or school culture.</li>
-                <li>Making operational decisions that balance students, teachers, parents, and institutional needs.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>What it demonstrates</h4>
-              <ul>
-                <li>Experience leading in a complex, high-expectation education environment.</li>
-                <li>Ability to turn messy school problems into practical systems.</li>
-                <li>Interest in sustainable improvement rather than performative reform.</li>
-              </ul>
-            </div>
-          </div>
-        </details>
-
-        <details id="research-interests" class="snapshot">
-          <summary>
-            <span class="snapshot-title">International Education & Research Interests</span>
-            <span class="snapshot-subtitle">Advanced learning, AI, assessment, critical thinking, and long-term talent development.</span>
-          </summary>
-          <div class="snapshot-body">
-            <div>
-              <h4>Focus</h4>
-              <ul>
-                <li>How educational systems can support learners who have already reached proficiency.</li>
-                <li>How AI can responsibly support teachers, learning design, and assessment.</li>
-                <li>How international education organizations can design for implementation, not just policy aspiration.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>What it demonstrates</h4>
-              <ul>
-                <li>Research interests that connect classroom practice with system-level educational questions.</li>
-                <li>Long-view thinking about learning, motivation, and institutional design.</li>
-                <li>Fit for conversations with researchers, NGOs, international education organizations, and doctoral programs.</li>
-              </ul>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section id="approach" class="shell" aria-labelledby="approach-title">
-      <div class="approach">
-        <div>
-          <p class="eyebrow">Approach</p>
-          <h2 id="approach-title">Clear systems. Humane implementation. Better learning.</h2>
-        </div>
-        <div class="principles">
-          <article class="principle">
-            <h3>Start with the learning problem.</h3>
-            <p>Strong educational design begins by identifying what students need to understand, practice, notice, or become able to do, then building systems around that target.</p>
-          </article>
-          <article class="principle">
-            <h3>Make teacher support practical.</h3>
-            <p>Teachers need feedback and tools they can actually use under real classroom conditions, not abstract ideals that collapse during a busy school day.</p>
-          </article>
-          <article class="principle">
-            <h3>Design for sustainability.</h3>
-            <p>School improvement should make good practice easier to repeat, easier to explain, and easier to sustain across people, classes, and time.</p>
-          </article>
+        <div class="prompts" aria-live="polite">
+          <div id="students"><h4>Student</h4><p>What can I do now that I couldn’t do at the start of the lesson? Can I explain how I did it?</p></div>
+          <div id="teachers"><h4>Teacher</h4><p>Where did my students get stuck? What’s one thing I could try differently tomorrow?</p></div>
+          <div id="leaders"><h4>School leader</h4><p>What would another teacher need to try this in their classroom? How can I make time for that?</p></div>
         </div>
       </div>
     </section>
 
-    <section id="connect" class="shell" aria-labelledby="connect-title">
-      <div class="connect-box">
-        <p class="eyebrow">Connect</p>
-        <h2 id="connect-title">I’m interested in practical, research-informed education work.</h2>
-        <p>I’m interested in connecting with educators, researchers, school leaders, and international education organizations working on learning design, teacher development, critical thinking, education systems, and responsible uses of AI in education.</p>
-        <div class="contact-actions">
-  <a class="button primary" href="mailto:me@jaysonphillips.com">Email me</a>
-  <a class="button" href="https://www.linkedin.com/in/jayson-phillips/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-  <a class="button" href="/">Main site</a>
-      </div>
+    <section id="connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <div class="invitation">
+          <div>
+            <h2 id="connect-title">Let’s talk.</h2>
+            <p>Working on a question like one of these? I’d love to hear what you’re trying in your classroom, school or research.</p>
+          </div>
+          <div class="reach">
+            <a class="email" href="mailto:me@jaysonphillips.com">me@jaysonphillips.com <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="social" href="https://www.linkedin.com/in/jayson-phillips/" target="_blank" rel="noopener noreferrer">
+              <svg class="in" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="shell footer-row">
+    <div class="wrap">
       <span>© <span id="year">2026</span> Jayson Phillips</span>
-      <span>Education Leadership · Learning Design · International Education</span>
+      <a href="https://jaysonphillips.com/">Main site <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
